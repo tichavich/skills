@@ -1,48 +1,58 @@
 # Agent Skills
 
-คลัง skill สำหรับ Codex CLI, Gemini CLI และ Claude Code แต่ละ skill มีต้นฉบับอยู่ใน `skills/<ชื่อ>/SKILL.md` เมื่อแก้ขั้นตอนการทำงาน จึงแก้ที่ไฟล์เดียวสำหรับทั้งสามเครื่องมือ
+คลัง skill สำหรับ Codex CLI, Gemini CLI และ Claude Code เลือกจากงานที่กำลังทำ แล้วติดตั้งเฉพาะตัวที่ต้องการในโปรเจกต์ของคุณ
 
-| Skill | ใช้เมื่อ |
-| --- | --- |
-| [causal-bug-analysis](skills/causal-bug-analysis/SKILL.md) | มีบั๊กหรือสงสัย regression และต้องการพิสูจน์เงื่อนไขที่ทำให้เกิดจากเส้นทางโค้ด |
-| [four-noble-truths](skills/four-noble-truths/SKILL.md) | วิเคราะห์ incident หรือเขียน postmortem ตั้งแต่อาการและเหตุไปจนถึงวิธีป้องกันการเกิดซ้ำ |
-| [iddhipada-development](skills/iddhipada-development/SKILL.md) | วางเป้าหมาย ลงมือพัฒนา และตรวจผลทีละขั้นตามแนวอิทธิบาท 4 |
-| [web-ui-design-foundation](skills/web-ui-design-foundation/SKILL.md) | ออกแบบหรือรีวิวหน้าจอ ฟอร์ม และการเข้าถึงตามเส้นทางที่ผู้ใช้ทำงานจริง |
-| [yoniso-problem-solving](skills/yoniso-problem-solving/SKILL.md) | วิเคราะห์ปัญหาซอฟต์แวร์และเปรียบเทียบทางเลือกจากหลักฐานและข้อจำกัด |
-| [yoniso-webapp-design](skills/yoniso-webapp-design/SKILL.md) | แปลงความต้องการและโมเดลธุรกิจเป็นขอบเขต ระบบข้อมูล และ blueprint ของเว็บแอป |
+## เลือก skill จากงาน
+
+| โจทย์ของคุณ | Skill | สิ่งที่ได้ |
+| --- | --- | --- |
+| ผู้ใช้กดบันทึกครั้งเดียว แต่ระบบสร้างสองรายการ บั๊กเกิดตรงไหน? | [causal-bug-analysis](skills/causal-bug-analysis/SKILL.md) | เส้นทางโค้ดและเงื่อนไขที่ทำให้เกิดอาการ พร้อมวิธีทดสอบยืนยันและตรวจว่าบั๊กกลับมาอีกหรือไม่ |
+| ระบบล่มเมื่อเช้า ทีมต้องเขียน postmortem และป้องกันเหตุซ้ำ | [four-noble-truths](skills/four-noble-truths/SKILL.md) | บทวิเคราะห์ที่เชื่อมผลกระทบ สาเหตุที่มีหลักฐาน เกณฑ์ว่าระบบฟื้นตัวแล้ว และแผนป้องกันเหตุซ้ำ |
+| กำลังเพิ่มฟีเจอร์คืนเงิน ต้องตกลงขอบเขตและตรวจผลระหว่างพัฒนา | [iddhipada-development](skills/iddhipada-development/SKILL.md) | เป้าหมายและสมมติฐานที่ชัดเจน งานพัฒนาที่แบ่งเป็นขั้น และหลักฐานว่าแต่ละขั้นให้ผลตามต้องการ |
+| ผู้ใช้กรอกฟอร์มสมัครสมาชิกแล้วไปต่อไม่ได้ | [web-ui-design-foundation](skills/web-ui-design-foundation/SKILL.md) | ข้อค้นพบตามเส้นทางผู้ใช้ เช่น ข้อผิดพลาดอยู่นอกจอหรือกดปุ่มด้วยคีย์บอร์ดไม่ได้ พร้อมวิธีตรวจหลังแก้ |
+| หน้ารายงานช้า ควรเพิ่ม Redis หรือปรับ query ก่อน? | [yoniso-problem-solving](skills/yoniso-problem-solving/SKILL.md) | สมมติฐานที่ต้องพิสูจน์ ข้อมูลที่ควรวัด และข้อเปรียบเทียบสำหรับตัดสินใจตามข้อจำกัดของระบบ |
+| มีไอเดียเว็บจองห้อง ต้องการแบบระบบให้ทีมประเมินก่อนเริ่มพัฒนา | [yoniso-webapp-design](skills/yoniso-webapp-design/SKILL.md) | แบบร่างที่เชื่อมความต้องการทางธุรกิจกับขอบเขต MVP ขั้นตอนจอง สิทธิ์ผู้ใช้ และโครงสร้างข้อมูล |
 
 ## ติดตั้งในโปรเจกต์
 
-เปิด Terminal ใน **โปรเจกต์ที่จะใช้ skill** แล้วเลือกคำสั่งตามแหล่งต้นฉบับ ต้องมี Node.js และ `npx` เพื่อเรียก [Skills CLI](https://github.com/vercel-labs/skills)
+เปิด Terminal ใน **โปรเจกต์ที่จะใช้ skill** โดยมี Node.js และ `npx` พร้อมใช้งาน ตัวอย่างนี้เลือก `yoniso-problem-solving` สำหรับโจทย์หน้ารายงานช้า ติดตั้งด้วย [Skills CLI](https://github.com/vercel-labs/skills)
 
-**จากสำเนาในเครื่อง** เปลี่ยนพาธให้ตรงกับตำแหน่งที่ clone คลังนี้ไว้
-
-```powershell
-npx skills add "D:/developer/skills" --list
-npx skills add "D:/developer/skills" --skill web-ui-design-foundation --agent codex gemini-cli claude-code
-```
-
-**จาก GitHub** เมื่อเผยแพร่ skill ขึ้น `tichavich/skills` แล้ว
+**จาก GitHub** ดูรายชื่อด้วยคำสั่งแรก แล้วติดตั้งด้วยคำสั่งที่สอง
 
 ```sh
 npx skills add tichavich/skills --list
-npx skills add tichavich/skills --skill web-ui-design-foundation --agent codex gemini-cli claude-code
+npx skills add tichavich/skills --skill yoniso-problem-solving --agent codex gemini-cli claude-code
 ```
 
-แทน `web-ui-design-foundation` ด้วยชื่อจากตาราง หรือใช้ `--skill "*"` เพื่อติดตั้งทั้งชุด เลือกการติดตั้งระดับโปรเจกต์หากตัวติดตั้งถามขอบเขต หากต้องการใช้ข้ามโปรเจกต์สำหรับผู้ใช้ปัจจุบัน ให้เติม `--global` ท้ายคำสั่งติดตั้ง
+**จากสำเนาในเครื่อง** ใช้เมื่อต้องการลอง skill ที่กำลังพัฒนา เปลี่ยนพาธให้ตรงกับตำแหน่งที่ clone คลังไว้
 
-## เรียกใช้
+```powershell
+npx skills add "D:/developer/skills" --list
+npx skills add "D:/developer/skills" --skill yoniso-problem-solving --agent codex gemini-cli claude-code
+```
 
-เปิดเครื่องมือในโปรเจกต์ปลายทาง ตัวอย่างต่อไปนี้ใช้ skill สำหรับรีวิว UI
+เปลี่ยนชื่อหลัง `--skill` เพื่อเลือกตัวอื่น หรือใช้ `--skill "*"` เพื่อติดตั้งทั้งชุด ถ้าใช้เพียงเครื่องมือเดียว ให้ระบุชื่อเดียวหลัง `--agent` เช่น `--agent codex` หากต้องการติดตั้งสำหรับผู้ใช้ปัจจุบันข้ามโปรเจกต์ ให้เติม `--global` ในคำสั่งติดตั้ง
 
-| เครื่องมือ | ตรวจว่าเห็น skill | ตัวอย่างข้อความในเครื่องมือ |
+## ลองใช้กับงานแรก
+
+เปิดเครื่องมือในโปรเจกต์ที่ติดตั้ง แล้วลองถามจากปัญหาจริง หากมีข้อมูล เช่น เวลาตอบสนองของหน้ารายงานหรือ query ที่ใช้ ให้แนบไปกับคำถาม
+
+| เครื่องมือ | ตรวจว่าเห็น skill | ตัวอย่างข้อความที่พิมพ์ |
 | --- | --- | --- |
-| [Codex CLI](https://learn.chatgpt.com/docs/build-skills) | พิมพ์ `$` แล้วค้นหาชื่อ skill | `$web-ui-design-foundation ช่วยรีวิวฟอร์มสมัครสมาชิก` |
-| [Gemini CLI](https://geminicli.com/docs/cli/tutorials/skills-getting-started/) | พิมพ์ `/skills list` ใน workspace ที่เชื่อถือแล้ว | `ใช้ skill web-ui-design-foundation ช่วยรีวิวฟอร์มสมัครสมาชิก` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | พิมพ์ `/web-ui` แล้วดูรายการคำสั่งที่ตรงกัน | `/web-ui-design-foundation ช่วยรีวิวฟอร์มสมัครสมาชิก` |
+| [Codex CLI](https://learn.chatgpt.com/docs/build-skills) | พิมพ์ `$` แล้วค้นหาชื่อ skill | `$yoniso-problem-solving หน้ารายงานช้า ควรวัดอะไรก่อนตัดสินใจว่าจะปรับ query หรือเพิ่ม cache?` |
+| [Gemini CLI](https://geminicli.com/docs/cli/tutorials/skills-getting-started/) | พิมพ์ `/skills list` ใน workspace ที่เชื่อถือแล้ว | `ใช้ skill yoniso-problem-solving ช่วยวิเคราะห์ว่าควรปรับ query หรือเพิ่ม cache สำหรับหน้ารายงานที่ช้า` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | พิมพ์ `/yoniso` แล้วเลือกชื่อที่ตรงกัน | `/yoniso-problem-solving หน้ารายงานช้า ช่วยวางแผนวัดผลก่อนเลือกระหว่างปรับ query กับเพิ่ม cache` |
 
-ถ้าเปิด Gemini CLI ค้างไว้ตอนติดตั้ง ให้ใช้ `/skills reload` แล้วตรวจรายการอีกครั้ง
+ถ้าเปิด Gemini CLI ค้างไว้ระหว่างติดตั้ง ให้พิมพ์ `/skills reload` แล้วตรวจรายการอีกครั้ง
 
-## เพิ่ม skill ในคลัง
+## เพิ่ม skill ของคุณ
 
-สร้างหรือแก้ skill ใน `skills/` ของ repo นี้โดยตรง สำหรับตัวใหม่ให้สร้าง `skills/<ชื่อ>/SKILL.md` ตั้งค่า `name` ให้ตรงกับชื่อโฟลเดอร์ เขียน `description` ให้บอกว่างานแบบไหนควรเรียก skill แล้วเขียนขั้นตอนเป็น Markdown ถ้ามีตัวอย่างหรือเอกสารอ้างอิง ให้เก็บไว้ในโฟลเดอร์ของ skill และลิงก์ด้วยพาธสัมพัทธ์ เพิ่มชื่อในตารางด้านบน แล้วลองติดตั้งจากสำเนาในเครื่องก่อนเผยแพร่ [ตัวอย่าง SKILL.md](skills/web-ui-design-foundation/SKILL.md) · [Agent Skills Specification](https://agentskills.io/specification)
+สร้าง `skills/<ชื่อ>/SKILL.md` ใน repo นี้ ตั้งค่า `name` ให้ตรงกับชื่อโฟลเดอร์ เขียน `description` ให้บอกว่า skill ช่วยงานอะไรและควรเรียกเมื่อใด แล้วเขียนขั้นตอนเป็น Markdown หากมีตัวอย่างหรือเอกสารประกอบ ให้เก็บในโฟลเดอร์ของ skill และลิงก์ด้วยพาธสัมพัทธ์ เพิ่มโจทย์ตัวอย่างในตารางด้านบน แล้วลองติดตั้งจากสำเนาในเครื่องก่อนเผยแพร่ [ตัวอย่าง SKILL.md](skills/web-ui-design-foundation/SKILL.md) · [Agent Skills Specification](https://agentskills.io/specification)
+
+## ที่มาของหลักคิด
+
+**อิทธิบาท 4** ประกอบด้วยฉันทะ (ความพอใจใฝ่ทำ) วิริยะ (ความเพียร) จิตตะ (ความเอาใจใส่) และวิมังสา (การไตร่ตรองตรวจสอบ) ใน `iddhipada-development` ผู้เขียนนำมาประยุกต์กับการเข้าใจว่าฟีเจอร์มีคุณค่าต่อใคร ลงมือพัฒนาเป็นขั้น ใส่ใจขอบเขตของงาน และใช้ผลทดสอบทบทวนว่าสิ่งที่ทำตอบเป้าหมายหรือยัง [พจนานุกรมพุทธศาสน์ ฉบับประมวลศัพท์ — อิทธิบาท ๔](https://84000.org/tipitaka/dic/v_i.php?i=4681)
+
+**โยนิโสมนสิการ** คือการพิจารณาอย่างแยบคาย โดยสืบหาเหตุปัจจัยและแยกแยะองค์ประกอบของเรื่องที่พิจารณา ใน `yoniso-problem-solving` หลักนี้ช่วยตั้งคำถามว่า “หลักฐานใดจะช่วยให้เลือกทางแก้ได้?” ส่วน `yoniso-webapp-design` ใช้ถามว่า “ความต้องการของใครและกฎธุรกิจข้อใดทำให้ระบบต้องมีความสามารถนี้?” [พจนานุกรมพุทธศาสตร์ ฉบับประมวลธรรม — โยนิโสมนสิการ](https://84000.org/tipitaka/dic/d_item.php?i=2)
+
+**อริยสัจ 4** ได้แก่ ทุกข์ เหตุให้เกิดทุกข์ (สมุทัย) ความดับทุกข์ (นิโรธ) และทางปฏิบัติให้ถึงความดับทุกข์ (มรรค) ใน `four-noble-truths` ผู้เขียนนำลำดับนี้มาตั้งคำถามในการทบทวนเหตุขัดข้องว่า ผู้ใช้ได้รับผลกระทบอะไร หลักฐานชี้ไปที่เหตุใด จะสังเกตอย่างไรว่าปัญหาคลี่คลายแล้ว และทีมต้องลงมือทำอะไรเพื่อแก้เหตุและป้องกันการเกิดซ้ำ [พจนานุกรมพุทธศาสตร์ ฉบับประมวลธรรม — อริยสัจจ์ ๔](https://84000.org/tipitaka/dic/d_item.php?i=204)
