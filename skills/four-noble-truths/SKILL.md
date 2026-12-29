@@ -1,6 +1,6 @@
 ---
 name: four-noble-truths
-description: Analyze problems and propose structured, verifiable solutions using The Four Noble Truths (อริยสัจ 4 - Dukkha, Samudaya, Nirodha, Magga). Use when debugging software bugs, investigating production incidents, conducting Root Cause Analysis (RCA), writing Blameless Post-mortems, diagnosing performance bottlenecks, design flaws, or workflow issues, or whenever the user asks to analyze a problem and recommend solutions systematically.
+description: Analyze incidents and recurring team or process problems with The Four Noble Truths (อริยสัจ 4), covering impact, root cause, recovery criteria, and prevention. Use when a production incident or outage is happening or has just happened, when writing a blameless post-mortem or incident RCA, when a workflow problem keeps recurring, or when the user asks for อริยสัจ 4 or The Four Noble Truths. When installed, prefer causal-bug-analysis for tracing a defect in code and yoniso-problem-solving for performance tuning or technology choices.
 ---
 
 # Four Noble Truths
@@ -9,10 +9,9 @@ A structured problem-solving and root-cause analysis framework based on The Four
 
 ## When to Use
 
-- Investigating software bugs, production incidents, outages, or regressions
-- Conducting Root Cause Analysis (RCA) or writing a Blameless Post-mortem
-- Diagnosing performance bottlenecks, architectural debt, or team process failures
-- Structuring complex problem analysis where symptoms, triggers, and root causes are easily confused
+- Responding to or investigating production incidents and outages
+- Conducting incident Root Cause Analysis (RCA) or writing a Blameless Post-mortem
+- Diagnosing team, process, or workflow problems that keep recurring
 - Any request to analyze a problem and propose actionable solutions using อริยสัจ 4 or The Four Noble Truths
 
 ## Core Principles
