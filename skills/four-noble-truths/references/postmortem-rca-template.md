@@ -2,6 +2,8 @@
 
 **Blameless Post-mortem Principle:** Focus on systems, code, architecture, data, and processes rather than blaming individuals. The goal is to learn and eliminate systemic causes so the failure cannot recur.
 
+**Missing information:** Bracketed text is a placeholder or example, never a value to keep. Write "Unknown" with who or what could answer it, or "N/A" when a field does not apply.
+
 ## Incident Metadata
 
 | Field | Details |
@@ -73,6 +75,8 @@
 - **Verification Status:** [Verified / Hypothesis + diagnostic steps required]
 
 ### 2.2 Causal Chain (5 Whys)
+
+*Use as many steps as the evidence supports. Stop, and mark the next step Hypothesis, where the evidence ends.*
 
 1. **Why 1:** [Why did the symptom in Section 1 occur?]
 2. **Why 2:** [Why did #1 occur?]

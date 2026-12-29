@@ -68,7 +68,7 @@ Respond in the user's language using this default structure:
 3. **Nirodha (นิโรธ - Target State & Success Criteria):** Measurable targets, non-regression constraints, and verification method.
 4. **Magga (มรรค - Action Plan & Prevention):** Immediate mitigation (if needed), permanent fix, preventative guardrails, and rollout/rollback plan.
 
-When the user asks for a formal Incident Post-mortem or RCA document, read `references/postmortem-rca-template.md` and populate all sections consistently with this workflow.
+When the user asks for a formal Incident Post-mortem or RCA document, read `references/postmortem-rca-template.md` and work through all sections consistently with this workflow. Fill a field only from evidence or what the user provided. Otherwise write "Unknown" (ไม่ทราบ) with who or what could answer it, or "N/A" when the field does not apply.
 
 ## Gotchas
 

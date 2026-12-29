@@ -25,7 +25,12 @@ yoniso-problem-solving/
 
 ## การติดตั้งและใช้งาน
 
-1. แตกไฟล์ ZIP แล้วนำโฟลเดอร์ `yoniso-problem-solving/` ไปวางไว้ในโฟลเดอร์ Skills ของ Coding Agent ที่คุณใช้งาน (เช่น `.gemini/skills/`, `.agents/skills/` หรือ `.claude/skills/`)
+1. เปิด Terminal ในโปรเจกต์ที่จะใช้ แล้วติดตั้งด้วย Skills CLI (ต้องมี Node.js) เลือกเฉพาะเครื่องมือที่ใช้หลัง `--agent`
+
+   ```sh
+   npx skills add tichavich/skills --skill yoniso-problem-solving --agent codex gemini-cli claude-code
+   ```
+
 2. เรียกใช้โดยระบุชื่อ Skill หรือให้ Agent ตรวจจับจาก `description` โดยอัตโนมัติ
 3. สามารถคัดลอก Prompt ในโฟลเดอร์ `examples/` ไปปรับใช้งานจริง และใช้ส่วน `Eval Checklist` ท้ายแต่ละไฟล์เพื่อทดสอบว่า Agent ทำตามกฎของ Skill ครบถ้วนหรือไม่
 
