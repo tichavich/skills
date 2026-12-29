@@ -34,7 +34,7 @@ metadata:
 ## 2. การโหลดเอกสารอ้างอิงตามบริบท (Progressive Disclosure)
 
 ไม่ต้องโหลดเอกสารอ้างอิงทุกไฟล์พร้อมกัน ให้เปิดอ่านเฉพาะไฟล์ที่จำเป็นต่อโหมดงานปัจจุบัน:
-- งานโหมด `DEBUG` หรือ `PERFORMANCE` → อ่าน `references/modes-debug-performance.md`
+- งานโหมด `DEBUG` หรือ `PERFORMANCE` และเหตุขัดข้องเร่งด่วนบนระบบใช้งานจริง (`INCIDENT`) → อ่าน `references/modes-debug-performance.md`
 - งานโหมด `DESIGN`, `DECISION` หรือ `REVIEW` → อ่าน `references/modes-design-decision-review.md`
 - เมื่อต้องการเลือกใช้หรือตรวจรายละเอียดวิธีคิดโยนิโสมนสิการ 10 แบบ → อ่าน `references/yoniso-10-methods.md`
 - เมื่อต้องการแบบฟอร์มตาราง ตัวอย่างสถานการณ์ หรือโครงสร้างคำตอบฉบับเต็ม → อ่าน `references/output-templates.md`

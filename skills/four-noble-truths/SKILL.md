@@ -17,7 +17,8 @@ A structured problem-solving and root-cause analysis framework based on The Four
 
 ## Core Principles
 
-- **Follow the four duties in order:** Do not propose fixes (Magga) before defining the problem (Dukkha), isolating the cause (Samudaya), and setting measurable success criteria (Nirodha). Jumping straight to solutions hides root causes and leads to recurring incidents.
+- **Contain active incidents first:** While users are being affected, capture the evidence that containment would destroy (logs, metrics, process state), then propose the safest reversible mitigation from Step 4 and get approval before touching production. Lead the response with it, label it as mitigation, and continue through the four duties for the permanent fix.
+- **Follow the four duties in order:** Do not propose permanent fixes (Magga) before defining the problem (Dukkha), isolating the cause (Samudaya), and setting measurable success criteria (Nirodha). Jumping straight to solutions hides root causes and leads to recurring incidents.
 - **Stay blameless:** Focus strictly on systems, code, design, data, and processes rather than blaming individuals. Fixing the system prevents recurrence even when humans make mistakes.
 - **Separate facts from assumptions:** Ground every claim in logs, metrics, traces, reproduction steps, or direct observations. Label any unverified hypothesis clearly so the user knows what still needs confirmation.
 - **Match depth to severity:** For everyday bugs or quick troubleshooting, deliver a concise 4-section analysis in chat. For major incidents or formal reviews, use the full template in `references/postmortem-rca-template.md`.
