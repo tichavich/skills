@@ -23,6 +23,8 @@
 
 ```sh
 npx skills add tichavich/skills --list
+npx skills add tichavich/skills --skill "*" --agent claude-code
+npx skills add tichavich/skills --skill "*" --agent claude-code --global
 npx skills add tichavich/skills --skill yoniso-problem-solving --agent codex gemini-cli claude-code
 ```
 
