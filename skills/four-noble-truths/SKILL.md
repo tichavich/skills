@@ -7,13 +7,6 @@ description: Analyze incidents and recurring team or process problems with The F
 
 A structured problem-solving and root-cause analysis framework based on The Four Noble Truths (อริยสัจ 4) and their four operational duties (กิจในอริยสัจ 4). It prevents premature solutioning by separating observable symptoms, verified root causes, measurable success criteria, and durable preventative actions.
 
-## When to Use
-
-- Responding to or investigating production incidents and outages
-- Conducting incident Root Cause Analysis (RCA) or writing a Blameless Post-mortem
-- Diagnosing team, process, or workflow problems that keep recurring
-- Any request to analyze a problem and propose actionable solutions using อริยสัจ 4 or The Four Noble Truths
-
 ## Core Principles
 
 - **Contain active incidents first:** While users are being affected, capture the evidence that containment would destroy (logs, metrics, process state), then propose the safest reversible mitigation from Step 4 and get approval before touching production. Lead the response with it, label it as mitigation, and continue through the four duties for the permanent fix.
