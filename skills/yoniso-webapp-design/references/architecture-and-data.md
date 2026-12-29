@@ -14,7 +14,7 @@
 - Logging, monitoring และ audit
 - Deployment, backup และ recovery
 
-แสดงภาพรวมด้วยข้อความหรือตาราง ไม่ใช้ Mermaid
+แสดงภาพรวมด้วยข้อความหรือตารางเป็นหลัก เพราะอ่านได้ทุกที่รวมถึง terminal ใช้ Mermaid เมื่อผู้ใช้ขอ หรือเมื่อเอกสารจะอยู่ในที่ที่แสดงผล Mermaid ได้ เช่น GitHub
 
 ตัวอย่างภาพรวมเบื้องต้น:
 ผู้ใช้ → Web UI → Backend → Database
